@@ -1,55 +1,46 @@
+// const b = document.querySelector(".b");
+
+// b.addEventListener("click", function () {
+//   document.querySelector(".h1").textContent = "Hello, there!";
+
+//   document.querySelector(".h1").style.color = "blue";
+// });
+
 const users = [
-    {
-        name: "John",
-        image: "john.png",
-        gender: "male"
-    },
-    {
-        name: "Jane",
-        image: "jane.png",
-        gender: "female"
-    }
+  { name: "John Doe", image: "john.png", gender: "male" },
+  { name: "Jane Smith", image: "jane.png", gender: "female" },
 ];
-
-var curid = 0;
-
+let currid = 0;
 function toggleUser() {
+  if (currid == 0) {
+    currid = 1;
+  } else {
+    currid = 0;
+  }
+  const username = document.querySelector("#user-name");
+  const usergender = document.getElementById("user-gender");
+  const userimage = document.querySelector(".john-image");
 
-    if (curid == 0) {
-        curid = 1;
-    } else {
-        curid = 0;
-    }
-
-    const userName = document.getElementById("user-name");
-    userName.innerText = users[curid].name;
-
-    const userImage = document.getElementById("user-image");
-    userImage.src = users[curid].image;
-
-    const userGender = document.getElementById("user-gender");
-    userGender.innerText = users[curid].gender;
+  username.innerHTML = users[currid].name;
+  usergender.innerHTML = users[currid].gender;
+  userimage.src = users[currid].image;
 }
 
 function randomUser() {
+  fetch("https://randomuser.me/api/")
+    .then(function (response) {
+      return response.json();
+    })
+    .then(function (data) {
+      console.log(data);
+      const username = document.querySelector("#user-name");
+      const usergender = document.getElementById("user-gender");
+      const userimage = document.querySelector(".john-image");
 
-    fetch("https://randomuser.me/api/")
-        .then(function(res) {
-            return res.json();
-        })
-        .then(function(data) {
+      const current = data.results[0];
 
-            const userGender = document.getElementById("user-gender");
-            userGender.innerText = data.results[0].gender;
-
-            const userName = document.getElementById("user-name");
-            userName.innerText = data.results[0].name.first + " " + data.results[0].name.last;
-
-            const userImage = document.getElementById("user-image");
-            userImage.src = data.results[0].picture.large;
-
-        })
-        .catch(function(error) {
-            console.log("Error fetching user:", error);
-        });
+      username.innerHTML = current.name.first + " " + current.name.last;
+      usergender.innerHTML = current.gender;
+      userimage.src = current.picture.medium;
+    });
 }

@@ -4,15 +4,15 @@
     box-sizing: border-box;
 }
 
-body {
-    background-color: rebeccapurple;
+/*body {
+    
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
     font-family: Arial, sans-serif;
 }
-
+*/
 #card {
     width: 300px;
     background-color: white;
@@ -21,6 +21,7 @@ body {
     overflow: hidden;
     text-align: center;
     padding-bottom: 15px;
+    
 }
 
 #card img {
@@ -52,4 +53,19 @@ button {
 
 button:hover {
     background-color: gray;
+}
+#navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 50px;
+    background-color: burlywood;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+#navbar a{
+    padding:10px;
+    text-decoration: none;
+
 }
